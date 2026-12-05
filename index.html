@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lunes · Logra realmente bajar de peso</title>
-  <meta name="description" content="Programa creado para quienes están usando o van a iniciar medicamentos GLP-1. Entiende qué es necesario para hacerlo.">
+  <title>Es difícil bajar de peso · Lunes</title>
+  <meta name="description" content="Es difícil bajar de peso. Programa creado para quienes están usando o van a iniciar medicamentos GLP-1. Entiende qué es necesario para hacerlo.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23000'/%3E%3Cpath d='M24 16h7v25h11v7H24z' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/inter-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,17 +25,18 @@
     <!-- Página 1 -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero__inner">
-        <h1 class="hero__title" id="hero-title">Logra <span class="marked">realmente<svg class="marked__stroke" viewBox="181.04 399.61 156.61 18.98" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M335.27 407.47 C296.6 401.26 257.17 400.61 218.22 404.46 C212.84 404.99 207.48 405.64 202.13 406.33 C199.43 406.68 196.75 407.06 194.06 407.46 C191.19 407.88 188.02 408.03 185.27 408.98 C183 409.75 182.04 412.4 183.77 414.27 C184.32 414.88 184.89 415.47 185.48 416.05 C186.98 417.59 188.94 416.56 189.38 414.88 C192.99 414.33 196.63 413.31 200.15 412.68 C204.72 411.86 209.31 411.13 213.91 410.48 C223.3 409.13 232.73 408.06 242.19 407.35 C262.26 405.86 282.42 405.69 302.51 406.84 C313.33 407.46 324.12 408.32 334.88 409.58 C336.24 409.74 336.65 407.69 335.27 407.47"/></svg></span> bajar de peso</h1>
+        <h1 class="hero__title" id="hero-title">Es difícil bajar de peso</h1>
         <p class="hero__lead">Programa creado para quienes están usando o van a iniciar medicamentos <span class="nowrap">GLP-1</span></p>
         <a class="hero__cta" href="#obesidad">
           <span>Entiende qué es necesario para hacerlo</span>
-          <svg class="hero__arrow" viewBox="0 0 60 101" aria-hidden="true" focusable="false"><path d="M21 0h18v55h21L30 101 0 55h21z"/></svg>
+          <svg class="hero__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
         </a>
       </div>
     </section>
 
-    <!-- Páginas 2, 3 y 4: un solo escenario fijo; el cerebro se queda y el resto cambia con el scroll -->
-    <section class="scene scene--brain" id="obesidad" data-scene data-steps="3" data-step="1" style="--steps: 3" aria-label="La obesidad es una condición médica real">
+    <!-- Páginas 2, 3 y 4 y un cuarto momento en negro: un solo escenario fijo; el cerebro se queda y el resto cambia con el scroll.
+         data-flow: con poca altura (teléfono en horizontal) la escena deja de ser fija y se lee en flujo, con los cuatro pasos apilados. -->
+    <section class="scene scene--brain" id="obesidad" data-scene data-steps="4" data-step="1" style="--steps: 4" data-flow="(max-height: 560px)" aria-label="La obesidad es una condición médica real">
       <div class="scene__stage">
         <div class="container brain-stage">
 
@@ -46,10 +47,10 @@
           </header>
 
           <div class="brain-stage__body">
-            <ul class="cards" data-step-of="1" role="list">
-              <li class="card">No es suficiente saber que es “bueno”</li>
-              <li class="card">No es falta de fuerza de voluntad</li>
-              <li class="card">No es falta de disciplina</li>
+            <ul class="ideas" data-step-of="1" role="list">
+              <li class="idea">No es suficiente saber que es “bueno”</li>
+              <li class="idea">No es falta de fuerza de voluntad</li>
+              <li class="idea">No es falta de disciplina</li>
             </ul>
 
             <figure class="brain-fig">
@@ -100,19 +101,21 @@
               </figcaption>
             </figure>
           </div>
-
-          <p class="brain-stage__foot" data-step-of="3">Nosotros vamos más allá…</p>
         </div>
-        <div class="scene__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+
+        <!-- Paso 4: el escenario se apaga y queda una sola frase, al centro -->
+        <p class="beyond" data-step-of="4">Nosotros vamos más allá…</p>
       </div>
     </section>
 
     <!-- Página 5 -->
     <section class="section" id="metodo" aria-labelledby="metodo-title">
-      <div class="container narrow center" data-reveal>
-        <h2 class="title" id="metodo-title"><span class="num">2.</span> El Método Lunes</h2>
-        <p class="lead">Un programa conductual que utiliza las herramientas de la <strong>terapia cognitivo conductual</strong>, la <strong>formación de hábitos</strong> y la <strong>autodeterminación</strong> para que <strong>bajes de peso a largo plazo</strong>.</p>
-        <p class="body body--spaced">Nos especializamos en personas que utilizan <span class="nowrap">GLP-1s</span> porque entendemos la utilidad de estos medicamentos como una herramienta; sin embargo, el verdadero tratamiento lo decides tú.</p>
+      <div class="container" data-reveal>
+        <header class="section__head">
+          <h2 class="title" id="metodo-title"><span class="num">2.</span> El Método Lunes</h2>
+          <p class="lead">Un programa conductual que utiliza las herramientas de la <strong>terapia cognitivo conductual</strong>, la <strong>formación de hábitos</strong> y la <strong>autodeterminación</strong> para que <strong>bajes de peso a largo plazo</strong>.</p>
+          <p class="section__note">Nos especializamos en personas que utilizan <span class="nowrap">GLP-1s</span> porque entendemos la utilidad de estos medicamentos como una herramienta; sin embargo, el verdadero tratamiento lo decides tú.</p>
+        </header>
         <ul class="pillars" role="list" data-stagger>
           <li class="pillar">Cuerpo<img class="pillar__mark" src="assets/img/underline-cuerpo.svg" alt="" width="157" height="19" loading="lazy"></li>
           <li class="pillar">Nutrición<img class="pillar__mark" src="assets/img/underline-nutricion.svg" alt="" width="186" height="19" loading="lazy"></li>
@@ -123,104 +126,154 @@
 
     <!-- Página 6 -->
     <section class="section" id="bienvenida" aria-labelledby="bienvenida-title">
-      <div class="container narrow center" data-reveal>
-        <h2 class="title" id="bienvenida-title">Bienvenida a Lunes</h2>
-        <p class="lead">En esta etapa nos presentamos, determinamos dónde te encuentras y te comenzamos a conocer.</p>
-        <ol class="panel steps-list" data-stagger>
-          <li>Consentimiento y aviso de privacidad</li>
-          <li>Qué es y qué no es Lunes</li>
-          <li>Tamizaje</li>
-          <li>Llamada de bienvenida con tu coach y revisión del tamizaje</li>
-          <li>Cómo funciona el programa</li>
-          <li>Tu punto de partida</li>
+      <div class="container" data-reveal>
+        <header class="section__head">
+          <h2 class="title" id="bienvenida-title">Bienvenida a Lunes</h2>
+          <p class="lead">En esta etapa nos presentamos, determinamos dónde te encuentras y te comenzamos a conocer.</p>
+        </header>
+        <!-- Seis pasos numerados (01-06): dos columnas de tres en escritorio, una en móvil -->
+        <ol class="steps" role="list" data-stagger>
+          <li class="step">Consentimiento y aviso de privacidad</li>
+          <li class="step">Qué es y qué no es Lunes</li>
+          <li class="step">Tamizaje</li>
+          <li class="step">Llamada de bienvenida con tu coach y revisión del tamizaje</li>
+          <li class="step">Cómo funciona el programa</li>
+          <li class="step">Tu punto de partida</li>
         </ol>
       </div>
     </section>
 
-    <!-- Páginas 7, 8 y 9: el templo se queda y se construye con el scroll -->
-    <section class="scene scene--temple" id="etapas" data-scene data-steps="3" data-step="1" style="--steps: 3" aria-label="Etapas del programa">
+    <!-- Páginas 7, 8 y 9: el templo se queda y se construye con el scroll. Arriba, un riel con las tres etapas (ancho
+         proporcional a su duración) lleva a cada paso; en el paso 1 las 12 semanas del primer bloque se leen en sus tres
+         fases sobre la base del templo. data-flow: en móvil o con poca altura la escena fluye: tres bloques apilados,
+         la lista de semanas bajo el primero y el templo completo al final. -->
+    <section class="scene scene--temple" id="etapas" data-scene data-steps="3" data-step="1" style="--steps: 3" data-flow="(max-width: 760px), (max-height: 639px)" aria-label="Etapas del programa">
       <div class="scene__stage">
         <div class="container temple-stage">
 
+          <div class="rail" role="group" aria-label="Etapas">
+            <button class="rail__seg" type="button" data-rail-step="1" aria-current="step">
+              <span class="rail__bar"></span>
+              <span class="rail__name">Arranca, construye y mantiene</span>
+              <span class="rail__range">Semanas 1–12</span>
+            </button>
+            <button class="rail__seg" type="button" data-rail-step="2">
+              <span class="rail__bar"></span>
+              <span class="rail__name">Refuerza</span>
+              <span class="rail__range">Semanas 13–24</span>
+            </button>
+            <button class="rail__seg" type="button" data-rail-step="3">
+              <span class="rail__bar"></span>
+              <span class="rail__name">Continúa</span>
+              <span class="rail__range">Semanas 25–48</span>
+            </button>
+          </div>
+
           <header class="temple-stage__head stack">
             <div class="step-copy" data-step-of="1">
+              <p class="step-copy__eyebrow">Semanas 1–12</p>
               <h2 class="title">Arranca, construye y mantiene</h2>
-              <p class="lead">Es nuestro primer bloque de 12 semanas en el que <strong>comienzas</strong> con bases firmes a entender la enfermedad, qué necesita tu cuerpo y cómo lograrlo, todo adaptado a ti.</p>
+              <p class="lead step-copy__lead">Es nuestro primer bloque de 12 semanas en el que <strong>comienzas</strong> con bases firmes a entender la enfermedad, qué necesita tu cuerpo y cómo lograrlo, todo adaptado a ti.</p>
             </div>
             <div class="step-copy" data-step-of="2">
+              <p class="step-copy__eyebrow">Semanas 13–24</p>
               <h2 class="title">Refuerza</h2>
-              <p class="lead">Avanza al segundo bloque de 12 semanas (semanas 13–24) en el que baja la intensidad y comenzamos a desarrollar la autosuficiencia.</p>
+              <p class="lead step-copy__lead">Avanza al segundo bloque de 12 semanas (semanas 13–24) en el que baja la intensidad y comenzamos a desarrollar la autosuficiencia.</p>
             </div>
             <div class="step-copy" data-step-of="3">
+              <p class="step-copy__eyebrow">Semanas 25–48</p>
               <h2 class="title">Continúa</h2>
-              <p class="lead">Termina con nuestra tercera y última etapa, de 24 semanas (semanas 25–48): ya lograste realmente bajar de peso, ganas acceso a los recursos de regreso rápido y a las herramientas, y te realizamos tamizajes de ánimo y conducta alimentaria cada vez que haya un cambio en tu tratamiento.</p>
+              <p class="lead step-copy__lead">Termina con nuestra tercera y última etapa, de 24 semanas (semanas 25–48): ya lograste realmente bajar de peso, ganas acceso a los recursos de regreso rápido y a las herramientas, y te realizamos tamizajes de ánimo y conducta alimentaria cada vez que haya un cambio en tu tratamiento.</p>
             </div>
           </header>
 
           <div class="temple-stage__figure">
-            <ol class="weeks" data-step-of="1" aria-label="Las 12 semanas del primer bloque">
-              <li class="week tile"><span class="eyebrow">S01</span>Es una enfermedad, y tienes un para qué</li>
-              <li class="week tile"><span class="eyebrow">S02</span>Tu medicamento: molestias, focos rojos y buena aplicación</li>
-              <li class="week tile"><span class="eyebrow">S03</span>Comer con poca hambre: proteína primero</li>
-              <li class="week tile"><span class="eyebrow">S04</span>Moverte desde donde estás</li>
-              <li class="week tile"><span class="eyebrow">S05</span>Tu Plato de 4 y tus números</li>
-              <li class="week tile"><span class="eyebrow">S06</span>Hambre del cuerpo, hambre de la emoción</li>
-              <li class="week tile"><span class="eyebrow">S07</span>Planear, comprar y leer etiquetas</li>
-              <li class="week tile"><span class="eyebrow">S08</span>La mesa mexicana: fiestas, familia y frases-pretexto</li>
-              <li class="week tile"><span class="eyebrow">S09</span>La meseta y tu peso de equilibrio</li>
-              <li class="week tile"><span class="eyebrow">S10</span>Sueño, estrés y ánimo</li>
-              <li class="week tile"><span class="eyebrow">S11</span>Tu movimiento y tu comida, a tu manera</li>
-              <li class="week tile"><span class="eyebrow">S12</span>Días difíciles, cambios en el tratamiento y lo que sigue</li>
-            </ol>
-            <img class="temple" src="assets/img/temple.webp" srcset="assets/img/temple-480.webp 480w, assets/img/temple.webp 800w" sizes="(max-width: 760px) 92vw, 620px" alt="Dibujo a línea de un templo griego: base de piedra, columnas y frontón" width="800" height="633" loading="lazy" decoding="async">
+            <!-- Las 12 semanas del primer bloque, en sus tres fases (07-trabajo/02-curriculo.md) -->
+            <div class="weeks" data-step-of="1">
+              <div class="phase">
+                <h3 class="phase__head">Arranca <span class="phase__codes">S01–S04</span></h3>
+                <ol class="phase__list" role="list">
+                  <li class="week"><span class="week__code">S01</span><span class="week__title">Es una enfermedad, y tienes un para qué</span></li>
+                  <li class="week"><span class="week__code">S02</span><span class="week__title">Tu medicamento: molestias, focos rojos y buena aplicación</span></li>
+                  <li class="week"><span class="week__code">S03</span><span class="week__title">Comer con poca hambre: proteína primero</span></li>
+                  <li class="week"><span class="week__code">S04</span><span class="week__title">Moverte desde donde estás</span></li>
+                </ol>
+              </div>
+              <div class="phase">
+                <h3 class="phase__head">Construye <span class="phase__codes">S05–S08</span></h3>
+                <ol class="phase__list" role="list">
+                  <li class="week"><span class="week__code">S05</span><span class="week__title">Tu Plato de 4 y tus números</span></li>
+                  <li class="week"><span class="week__code">S06</span><span class="week__title">Hambre del cuerpo, hambre de la emoción</span></li>
+                  <li class="week"><span class="week__code">S07</span><span class="week__title">Planear, comprar y leer etiquetas</span></li>
+                  <li class="week"><span class="week__code">S08</span><span class="week__title">La mesa mexicana: fiestas, familia y frases-pretexto</span></li>
+                </ol>
+              </div>
+              <div class="phase">
+                <h3 class="phase__head">Mantiene <span class="phase__codes">S09–S12</span></h3>
+                <ol class="phase__list" role="list">
+                  <li class="week"><span class="week__code">S09</span><span class="week__title">La meseta y tu peso de equilibrio</span></li>
+                  <li class="week"><span class="week__code">S10</span><span class="week__title">Sueño, estrés y ánimo</span></li>
+                  <li class="week"><span class="week__code">S11</span><span class="week__title">Tu movimiento y tu comida, a tu manera</span></li>
+                  <li class="week"><span class="week__code">S12</span><span class="week__title">Días difíciles, cambios en el tratamiento y lo que sigue</span></li>
+                </ol>
+              </div>
+            </div>
+            <figure class="temple-fig" data-reveal>
+              <img class="temple" src="assets/img/temple.webp" srcset="assets/img/temple-480.webp 480w, assets/img/temple.webp 800w" sizes="(max-width: 560px) 92vw, (max-width: 760px) 520px, 800px" alt="Dibujo a línea de un templo griego: base de piedra, columnas y frontón" width="800" height="633" loading="lazy" decoding="async">
+            </figure>
           </div>
 
         </div>
-        <div class="scene__dots" aria-hidden="true"><span></span><span></span><span></span></div>
       </div>
     </section>
 
     <!-- Página 10 -->
     <section class="section" id="formato" aria-labelledby="formato-title">
-      <div class="container narrow center" data-reveal>
-        <h2 class="title" id="formato-title">Formato del programa</h2>
-        <ul class="tiles tiles--formato" role="list" data-stagger>
-          <li class="tile">Microlecciones diarias, semanales o de regreso rápido</li>
-          <li class="tile">Videos</li>
-          <li class="tile">Actividades</li>
-          <li class="tile">Asistentes virtuales</li>
-          <li class="tile tile--wide">Coach humano que te acompaña en momentos clave, supervisado por expertos</li>
-          <li class="tile tile--wide">Sesiones grupales supervisadas por tu coach</li>
+      <div class="container" data-reveal>
+        <header class="section__head">
+          <h2 class="title" id="formato-title">Formato del programa</h2>
+        </header>
+        <!-- Rejilla tipográfica: 3 × 2 en escritorio, 2 columnas en tableta, 1 en móvil -->
+        <ul class="formato" role="list" data-stagger>
+          <li class="formato__item">Microlecciones diarias, semanales o de regreso rápido</li>
+          <li class="formato__item">Videos</li>
+          <li class="formato__item">Actividades</li>
+          <li class="formato__item">Asistentes virtuales</li>
+          <li class="formato__item">Coach humano que te acompaña en momentos clave, supervisado por expertos</li>
+          <li class="formato__item">Sesiones grupales supervisadas por tu coach</li>
         </ul>
       </div>
     </section>
 
     <!-- Página 11 -->
     <section class="section" id="herramientas" aria-labelledby="herramientas-title">
-      <div class="container narrow" data-reveal>
-        <h2 class="title center" id="herramientas-title"><span class="num">3.</span> Herramientas</h2>
+      <div class="container" data-reveal>
+        <header class="section__head">
+          <h2 class="title" id="herramientas-title"><span class="num">3.</span> Herramientas</h2>
+        </header>
+        <!-- Tres columnas (Nutrición, Ejercicio, Progreso); en tableta Progreso ocupa las dos columnas -->
         <div class="tools" data-stagger>
-          <div class="panel tools__group">
+          <div class="tools__group">
             <h3 class="tools__label">Nutrición</h3>
-            <ul class="list">
+            <ul class="tools__list" role="list">
               <li>Monitoreo de macros y agua</li>
               <li>Dieta, recetas y porciones en gramos o equivalentes</li>
               <li>Reporte de síntomas con las comidas (por ejemplo, “comí tacos de pastor y me dio náusea”)</li>
               <li>Plan de despensa semanal</li>
             </ul>
           </div>
-          <div class="panel tools__group">
+          <div class="tools__group">
             <h3 class="tools__label">Ejercicio</h3>
-            <ul class="list">
+            <ul class="tools__list" role="list">
               <li>Conteo de pasos diarios</li>
               <li>Registro del tipo de ejercicio para estimar las kcal quemadas</li>
               <li>Rutina de fuerza 2–3 veces por semana</li>
               <li>Caminata diaria</li>
             </ul>
           </div>
-          <div class="panel panel--soft tools__group tools__group--wide">
+          <div class="tools__group tools__group--wide">
             <h3 class="tools__label">Progreso</h3>
-            <p class="body">Registro de peso, composición corporal, sueño, ánimo y calidad de vida.</p>
+            <p class="tools__text">Registro de peso, composición corporal, sueño, ánimo y calidad de vida.</p>
           </div>
         </div>
       </div>
@@ -228,7 +281,7 @@
 
     <!-- Página 12 -->
     <section class="section cierre" id="iniciar" aria-labelledby="cierre-title">
-      <div class="container narrow center" data-reveal>
+      <div class="container cierre__inner" data-reveal>
         <h2 class="cierre__title" id="cierre-title">Bienvenido a Lunes.</h2>
         <!-- TODO-URL: reemplazar #iniciar por la URL real de inicio. -->
         <a class="btn btn--lg" href="#iniciar">Iniciar</a>

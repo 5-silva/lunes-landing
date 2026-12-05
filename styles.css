@@ -1,5 +1,7 @@
 /* Lunes · landing
-   Sistema: Inter, negro sobre blanco, mucho aire, marcos finos (tally.so) y acentos a mano del boceto.
+   Sistema: Inter, negro sobre blanco, mucho aire; la tipografía es la protagonista y cada pantalla
+   cuenta una sola idea. Jerarquía por tamaño y peso (display y h2 en 600, cuerpo en 400), líneas finas
+   en lugar de marcos, nada por debajo de 12px.
    Estructura: cada página del boceto es un momento del scroll. Lo que se repite (cerebro, templo)
    se queda fijo en un escenario sticky; lo que cambia se anima con el paso de "step". */
 
@@ -24,47 +26,46 @@
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
   /* Color */
-  --text: #37352f;
+  --text: #1d1d1f;
+  --grey: #6e6e73;
   --heading: #000;
-  --grey: #6f6f6f;
-  --surface: #f7f7f5;
-  --line: rgba(61, 59, 53, 0.16);
-  --line-soft: rgba(61, 59, 53, 0.1);
+  --hairline: rgba(0, 0, 0, 0.1);
   --red: #ff3131;
   --blue-ink: #74b6ff;
   --blue-soft: #d5e9ff;
   --blue-text: #0070d7;
-  --accent-text: var(--red);
+  --accent-text: var(--red); /* acento de la escena del cerebro: rojo, y azul cuando entran los GLP-1 */
   --accent-ink: var(--red);
 
-  /* Tipografía */
-  --fs-hero: clamp(2.5rem, 1.5rem + 4.4vw, 4.75rem);
-  --fs-h2: clamp(1.75rem, 1.2rem + 2.1vw, 2.625rem);
-  --fs-h2-md: clamp(1.375rem, 1rem + 1.6vw, 2.125rem);
-  --fs-h3: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
-  --fs-lead: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3125rem);
-  --fs-body: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
-  --fs-small: 0.9375rem;
-  --fs-eyebrow: 0.75rem;
+  /* Tipografía (rem + clamp). Mínimo absoluto en toda la página: 12px. */
+  --fs-display: clamp(2.75rem, 1.4rem + 5.6vw, 5.5rem); /* hero, "más allá", cierre */
+  --fs-h2: clamp(2rem, 1.35rem + 2.2vw, 3.25rem);
+  --fs-h2-md: clamp(1.625rem, 1.2rem + 1.6vw, 2.5rem);
+  --fs-lead: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.8125rem;
 
-  /* Espacio y forma */
-  --max: 1248px;
-  --w-text: 760px;
-  --w-block: 1000px;
-  --narrow: calc(var(--w-block) + 2 * var(--pad));
+  /* Espacio */
   --pad: 24px;
-  --space-section: clamp(5rem, 13vh, 9rem);
+  --max: 1248px;
+  --w-text: 760px;  /* columna de texto: títulos, leads, cita */
+  --w-block: 1000px; /* bloques: listas, rejillas, columnas */
+  --space-section: clamp(6rem, 14vh, 10rem);
   --space-title: clamp(1rem, 2.5vh, 1.5rem);
   --space-block: clamp(2.5rem, 7vh, 4rem);
-  --radius: 12px;
-  --radius-lg: 16px;
-  --shadow-sm: 0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 1px var(--line-soft);
-  --shadow-md: 0 8px 24px -12px rgba(0, 0, 0, 0.18), 0 0 0 1px var(--line-soft);
 
   /* Movimiento */
-  --step-len: 70svh;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* solo para el halo que se expande */
+  --step-len: 70svh;
+}
+/* Tokens por tamaño de pantalla */
+@media (max-width: 760px) {
+  :root { --step-len: 60svh; --space-section: clamp(5rem, 10vh, 7rem); --space-block: 2rem; }
+}
+@media (max-width: 480px) {
+  :root { --pad: 20px; }
 }
 
 /* ---------- Base ---------- */
@@ -76,7 +77,8 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--font);
-  font-size: 1rem;
+  font-size: var(--fs-body);
+  font-weight: 400;
   line-height: 1.5;
   color: var(--text);
   background: #fff;
@@ -94,8 +96,6 @@ em { font-style: italic; }
 :focus-visible { outline: 2px solid var(--blue-text); outline-offset: 3px; border-radius: 6px; }
 
 .container { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
-.narrow { max-width: var(--narrow); }
-.center { text-align: center; }
 .stack { display: grid; }
 .stack > * { grid-area: 1 / 1; }
 .muted { color: var(--grey); }
@@ -104,68 +104,44 @@ em { font-style: italic; }
 /* ---------- Tipografía ---------- */
 .title {
   font-size: var(--fs-h2);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   color: var(--heading);
   text-wrap: balance;
 }
-.title--md { font-size: var(--fs-h2-md); letter-spacing: -0.02em; }
+.title--md { font-size: var(--fs-h2-md); }
 .title .num { font-weight: 400; color: var(--grey); }
 .lead {
   font-size: var(--fs-lead);
-  line-height: 1.5;
+  line-height: 1.4;
   color: var(--text);
 }
 .lead strong { color: var(--heading); font-weight: 600; }
-.body { font-size: var(--fs-body); line-height: 1.55; color: var(--text); }
-.body--spaced { margin-top: clamp(1.25rem, 3vh, 1.75rem); }
-.center .lead, .lead.center, .center .body { margin-inline: auto; max-width: 62ch; }
-.title + .lead, .title + .body { margin-top: var(--space-title); }
-.eyebrow {
-  display: block;
-  font-size: var(--fs-eyebrow);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--grey);
-}
-
-/* Trazo de marcador bajo una palabra (hero) */
-.marked { position: relative; display: inline-block; white-space: nowrap; }
-.marked__stroke {
-  position: absolute;
-  left: -4%;
-  bottom: -0.02em;
-  width: 108%;
-  height: 0.2em;
-  fill: currentColor;
-  pointer-events: none;
-}
+.title + .lead { margin-top: var(--space-title); }
 .nowrap { white-space: nowrap; }
 
-/* ---------- Botones ---------- */
+/* ---------- Botones: píldora negra, sin sombras ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 2.75rem;
-  padding: 0.65rem 1.25rem;
-  border-radius: 8px;
+  padding: 0.6rem 1.375rem;
+  border-radius: 980px;
   background: #000;
   color: #fff;
   font-weight: 600;
   font-size: 0.9375rem;
-  letter-spacing: 0.005em;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition: background-color 0.2s ease, transform 0.2s var(--ease), box-shadow 0.2s ease;
+  line-height: 1;
+  transition: background-color 0.2s ease, transform 0.2s var(--ease);
 }
-.btn:hover { background: #1c1c1c; transform: translateY(-1px); box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.9); }
-.btn:active { transform: translateY(0); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.9); }
-.btn--sm { min-height: 2.375rem; padding: 0.4rem 1rem; font-size: 0.875rem; }
-.btn--lg { min-height: 3.375rem; padding: 0.85rem 2rem; font-size: 1.0625rem; border-radius: 10px; }
+.btn:hover { background: #272729; }
+.btn:active { transform: scale(0.98); }
+.btn--sm { min-height: 2.25rem; padding: 0 1rem; font-size: 0.875rem; }
+.btn--lg { min-height: 3.25rem; padding-inline: 2rem; font-size: 1.0625rem; } /* 52px de alto */
 
-/* ---------- Nav (página 1) ---------- */
+/* ---------- Nav (página 1): dos acciones, sobre el hero ---------- */
 .nav { position: absolute; inset: 0 0 auto 0; z-index: 10; }
 .nav__inner {
   display: flex;
@@ -175,7 +151,6 @@ em { font-style: italic; }
   height: 4.5rem;
 }
 .nav__link {
-  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -184,78 +159,88 @@ em { font-style: italic; }
   color: var(--text);
   transition: color 0.2s ease;
 }
-.nav__link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0.6rem;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s var(--ease);
-}
 .nav__link:hover { color: var(--heading); }
-.nav__link:hover::after { transform: scaleX(1); }
 
-/* ---------- Hero (página 1) ---------- */
+/* ---------- Hero (página 1): titular, subtítulo y una invitación a bajar ---------- */
 .hero {
   position: relative;
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding-block: 6rem 4rem;
+  padding-block: 6rem 8rem; /* algo más de aire abajo que arriba */
 }
 .hero__inner { text-align: center; }
 .hero__title {
-  font-size: var(--fs-hero);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  font-size: var(--fs-display);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
   color: var(--heading);
-  text-wrap: balance;
-  max-width: 18ch;
+  text-wrap: balance; /* "Es difícil / bajar de peso" */
+  max-width: 11ch;
   margin-inline: auto;
 }
 .hero__lead {
-  margin-top: 1.5rem;
+  margin: clamp(1.25rem, 3vh, 1.75rem) auto 0;
   font-size: var(--fs-lead);
-  color: var(--text);
-  max-width: 44ch;
-  margin-inline: auto;
+  line-height: 1.4;
+  color: var(--grey);
+  max-width: 40ch;
   text-wrap: balance;
 }
-.hero__cta span { flex: 0 1 auto; }
 .hero__cta {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
+  gap: 0.75rem;
   margin-top: clamp(2.5rem, 8vh, 4.5rem);
   padding: 0.5rem 0.75rem;
-  border-radius: 12px;
-  font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.375rem);
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
   font-weight: 600;
-  letter-spacing: -0.015em;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   color: var(--heading);
-  text-align: left;
-  transition: background-color 0.25s ease;
+  text-wrap: balance;
 }
-.hero__cta:hover { background: var(--surface); }
-.hero__arrow { width: clamp(1.75rem, 1.1rem + 2vw, 2.75rem); flex: none; fill: #000; }
+.hero__chevron {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s var(--ease);
+}
+.hero__cta:hover .hero__chevron { transform: translateY(0.25rem); }
 @media (prefers-reduced-motion: no-preference) {
-  .hero__arrow { animation: nudge 2.4s var(--ease) infinite; }
+  .hero__chevron { animation: nudge 2.4s var(--ease) infinite; }
   @keyframes nudge {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(0.4rem); }
+    50% { transform: translateY(0.375rem); }
   }
-  .hero__cta:hover .hero__arrow { animation-play-state: paused; }
+  .hero__cta:hover .hero__chevron { animation: none; }
 }
 
-/* ---------- Secciones de contenido ---------- */
+/* ---------- Secciones de contenido (páginas 5, 6, 10, 11 y 12) ----------
+   Ritmo vertical: cada bloque en flujo (una .section, o una escena en flujo) lleva --space-section arriba y abajo,
+   y el que sigue a otro bloque en flujo cede el de arriba: entre dos bloques consecutivos hay siempre un solo
+   espacio. Las escenas fijas no llevan padding (su escenario ocupa la pantalla), así que la sección que las sigue
+   conserva el suyo. El padding de las escenas en flujo está en el bloque .is-flow, al final del archivo. */
 .section { padding-block: var(--space-section); }
-.section + .section { padding-top: 0; }
-.section > .container { display: flow-root; }
+.section + .section,
+.section + .scene.is-flow, .scene.is-flow + .section,
+.no-js .section + .scene, .no-js .scene + .section { padding-top: 0; }
+
+/* Cabecera de sección: título (y lead) centrados en la columna de texto; el bloque que sigue va a --w-block */
+.section__head { max-width: var(--w-text); margin-inline: auto; text-align: center; }
+.section__note {
+  max-width: 60ch;
+  margin: clamp(1.25rem, 3vh, 1.75rem) auto 0;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--grey);
+}
 
 /* Aparición al entrar en pantalla */
 [data-reveal] { opacity: 0; transform: translateY(1rem); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
@@ -267,53 +252,6 @@ em { font-style: italic; }
 [data-stagger] > :nth-child(5) { transition-delay: 430ms; }
 [data-stagger] > :nth-child(n + 6) { transition-delay: 500ms; }
 .is-visible [data-stagger] > *, [data-stagger].is-visible > * { opacity: 1; transform: none; }
-
-/* ---------- Marcos: panel y tile ---------- */
-.panel {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1.25rem, 3vw, 2.25rem);
-  text-align: left;
-}
-.tile {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  padding: 1rem 1.1rem;
-  font-size: var(--fs-body);
-  line-height: 1.45;
-  color: var(--heading);
-  font-weight: 500;
-}
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.875rem;
-  list-style: none;
-  margin: var(--space-block) auto 0;
-}
-.tiles .tile { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 6.5rem; padding: 1.25rem 1.1rem; text-wrap: balance; }
-.tile--wide { grid-column: span 2; }
-.panel--soft, .tile--soft { background: var(--surface); }
-.tiles--formato { max-width: var(--w-block); }
-
-/* Lista dentro de un panel */
-.list { list-style: none; font-size: var(--fs-body); line-height: 1.5; color: var(--text); }
-.list li { position: relative; padding-left: 1.25rem; }
-.list li + li { margin-top: 0.55rem; }
-.list li::before {
-  content: '';
-  position: absolute;
-  left: 0.1rem;
-  top: 0.62em;
-  width: 0.3rem;
-  height: 0.3rem;
-  border-radius: 50%;
-  background: var(--grey);
-}
 
 /* ---------- Escenas sticky (páginas 2-4 y 7-9) ---------- */
 .scene { position: relative; height: calc(100svh + var(--steps) * var(--step-len)); }
@@ -333,40 +271,22 @@ em { font-style: italic; }
 }
 [data-step="1"] [data-step-of~="1"],
 [data-step="2"] [data-step-of~="2"],
-[data-step="3"] [data-step-of~="3"] {
+[data-step="3"] [data-step-of~="3"],
+[data-step="4"] [data-step-of~="4"] {
   opacity: 1;
   visibility: visible;
   transition-delay: 0.08s, 0.08s, 0s;
 }
-/* Indicador de los tres momentos de la escena */
-.scene__dots {
-  position: absolute;
-  right: clamp(0.75rem, 2vw, 1.75rem);
-  top: 50%;
-  translate: 0 -50%;
-  display: grid;
-  gap: 0.6rem;
-}
-.scene__dots span {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: #cfceca;
-  box-shadow: 0 0 0 3px #fff;
-  transition: background-color 0.4s ease, transform 0.4s var(--ease);
-}
-[data-step="1"] .scene__dots span:nth-child(1),
-[data-step="2"] .scene__dots span:nth-child(2),
-[data-step="3"] .scene__dots span:nth-child(3) { background: var(--heading); transform: scale(1.35); }
 
-/* ---------- Escena del cerebro (páginas 2, 3, 4) ---------- */
+/* ---------- Escena del cerebro (páginas 2, 3 y 4, más el cierre en negro) ---------- */
+.scene--brain .scene__stage { background-color: #fff; transition: background-color 0.8s var(--ease); }
 .brain-stage {
   display: flex;
   flex-direction: column;
   height: 100%;
   padding-block: clamp(1.5rem, 5vh, 3rem) clamp(1rem, 3vh, 2rem);
 }
-.brain-stage__head { text-align: center; max-width: 920px; margin-inline: auto; width: 100%; }
+.brain-stage__head { text-align: center; max-width: var(--w-block); margin-inline: auto; width: 100%; }
 .brain-stage__head .title { transform: translateY(0.5rem); }
 [data-step="1"] .brain-stage__head [data-step-of~="1"],
 [data-step="2"] .brain-stage__head [data-step-of~="2"],
@@ -380,40 +300,35 @@ em { font-style: italic; }
   container-type: size;
 }
 
-/* Las tres ideas que se desmontan (página 2) */
-.cards {
+/* Las tres ideas que se desmontan (página 2): tipografía pura, con una línea fina arriba */
+.ideas {
   position: absolute;
   inset: clamp(0.5rem, 3vh, 2rem) 0 auto 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.875rem, 2vw, 1.5rem);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
   max-width: var(--w-block);
   margin-inline: auto;
   list-style: none;
   z-index: 2;
 }
-.card {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 7.5rem;
-  padding: 1.25rem 1.5rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: #fff;
-  box-shadow: var(--shadow-sm);
-  color: var(--heading);
+.idea {
+  padding-top: 1rem;
+  border-top: 1px solid var(--hairline);
+  font-size: clamp(1.25rem, 1.15rem + 0.3vw, 1.375rem);
   font-weight: 600;
-  font-size: var(--fs-body);
-  line-height: 1.4;
-  text-align: center;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  max-width: 20ch;
+  text-align: left;
   text-wrap: balance;
   transform: translateY(0.75rem);
   transition: transform 0.7s var(--ease);
 }
-[data-step="1"] .cards .card { transform: none; }
-.cards .card:nth-child(2) { transition-delay: 0.06s; }
-.cards .card:nth-child(3) { transition-delay: 0.12s; }
+[data-step="1"] .idea { transform: none; }
+.idea:nth-child(2) { transition-delay: 0.06s; }
+.idea:nth-child(3) { transition-delay: 0.12s; }
 
 /* Figura del cerebro: comparte sistema de coordenadas con los marcadores (viewBox 61.82 74.31 420 436) */
 .brain-fig {
@@ -424,9 +339,11 @@ em { font-style: italic; }
   margin-block: auto;
   height: min(100cqh, 46cqw * 436 / 420);
   aspect-ratio: 420 / 436;
-  transition: transform 0.9s var(--ease);
+  transition: transform 0.9s var(--ease), opacity 0.5s var(--ease) 0.3s, visibility 0s linear 0s;
 }
-[data-step="1"] .brain-fig { transform: translateY(68%); }
+/* Paso 1: el cerebro asoma por abajo con su borde superior al 65% del cuerpo, sea cual sea su tamaño
+   (en reposo está centrado: su tope queda en (100cqh - 100%) / 2) */
+[data-step="1"] .brain-fig { transform: translateY(calc(15cqh + 50%)); }
 .brain-fig__art { position: absolute; inset: 0; }
 .brain-fig__img { position: absolute; left: 0; top: 0; width: calc(100% * 407.84 / 420); height: 100%; }
 .brain-fig__markers { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -436,7 +353,8 @@ em { font-style: italic; }
 .markers circle { fill: var(--accent-ink); transition: fill 0.6s var(--ease); }
 .markers__dot { fill: var(--red) !important; }
 .markers__halo { fill: var(--accent-ink); opacity: 0; transform-box: fill-box; transform-origin: center; }
-[data-step="3"] { --accent-text: var(--blue-text); --accent-ink: var(--blue-ink); }
+/* El acento se vuelve azul con los GLP-1 y se queda así mientras todo se desvanece en el paso 4 */
+[data-step="3"], [data-step="4"] { --accent-text: var(--blue-text); --accent-ink: var(--blue-ink); }
 @media (prefers-reduced-motion: no-preference) {
   [data-step="3"] .markers__halo { animation: halo 2s var(--ease-out) infinite; }
   @keyframes halo {
@@ -463,13 +381,13 @@ em { font-style: italic; }
   }
 }
 
-/* Etiquetas a la derecha del cerebro (páginas 3 y 4) */
+/* Etiquetas a la derecha del cerebro (páginas 3 y 4): ocupan lo que queda del escenario, nunca más de 34rem */
 .labels {
   position: absolute;
   left: 100%;
   top: 0;
   height: 100%;
-  width: min(54cqw, 34rem);
+  width: min(calc(97cqw - 100%), 34rem);
   padding-left: 0.75rem;
   z-index: 1;
 }
@@ -477,202 +395,331 @@ em { font-style: italic; }
 .label--1 { top: 29.4%; }
 .label--2 { top: 53.95%; }
 .label__title {
-  font-size: var(--fs-h3);
+  font-size: 1.0625rem;
   font-weight: 400;
   line-height: 1.3;
   color: var(--accent-text);
   transition: color 0.6s var(--ease);
 }
-.label__title strong { font-weight: 700; }
-.label__text { margin-top: 0.25rem; font-size: var(--fs-small); line-height: 1.45; color: var(--text); max-width: 40ch; }
+.label__title strong { font-weight: 600; }
+.label__text { margin-top: 0.25rem; font-size: 0.9375rem; line-height: 1.45; color: var(--grey); max-width: 40ch; }
 
-.brain-stage__foot {
-  margin-top: clamp(0.75rem, 2vh, 1.25rem);
-  text-align: center;
-  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  color: var(--heading);
-  transform: translateY(0.5rem);
+/* Paso 4: el escenario se apaga; el cerebro, los marcadores y los textos se van, y queda una sola frase en blanco al centro */
+[data-step="4"] .scene__stage { background-color: #000; }
+[data-step="4"] .brain-fig {
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.9s var(--ease), opacity 0.4s var(--ease), visibility 0s linear 0.4s;
 }
-[data-step="3"] .brain-stage__foot { transform: none; }
+.beyond {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  top: 50%;
+  z-index: 3;
+  max-width: 12ch;
+  margin-inline: auto;
+  text-align: center;
+  font-size: var(--fs-display);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: #fff;
+  text-wrap: balance;
+  transform: translateY(calc(-50% + 12px));
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease), visibility 0s linear 0.6s;
+}
+[data-step="4"] .beyond { transform: translateY(-50%); transition-delay: 0.25s, 0.25s, 0s; }
 
-/* ---------- Escena del templo (páginas 7, 8, 9) ---------- */
+/* ---------- Escena del templo (páginas 7, 8, 9) ----------
+   Escenario fijo (desde 761px de ancho y 640px de alto): arriba el riel con las tres etapas, al centro el título y
+   el lead del paso activo, y la figura con el resto de la altura. El templo se construye con clip-path (base,
+   columnas, frontón) y en el paso 1 las 12 semanas del primer bloque se leen sobre la base, en sus tres fases.
+   En móvil o con poca altura la escena fluye (data-flow; ver el bloque .is-flow al final del archivo). */
 .temple-stage {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: center; /* solo reparte aire cuando la figura llega a su altura máxima (pantallas muy altas) */
   height: 100%;
-  padding-block: clamp(1.5rem, 5vh, 3rem) clamp(1rem, 4vh, 2.5rem);
+  padding-block: clamp(1.25rem, 4vh, 2.5rem) clamp(1rem, 3vh, 2rem);
 }
-.temple-stage__head { text-align: center; max-width: 920px; margin-inline: auto; width: 100%; }
-.temple-stage__head .lead { max-width: 62ch; margin-inline: auto; }
+
+/* Riel de etapas: tres segmentos con el ancho proporcional a su duración (12, 12 y 24 semanas) */
+.rail {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  gap: 8px;
+  width: 100%;
+  max-width: var(--w-block);
+  margin-inline: auto;
+}
+.rail__seg {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 0.25rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--grey);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.4s var(--ease);
+}
+.rail__bar { display: block; height: 2px; border-radius: 1px; background-color: #d2d2d7; transition: background-color 0.4s var(--ease); }
+.rail__name { display: block; margin-top: 0.625rem; font-size: 0.875rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; text-wrap: balance; }
+.rail__range { display: block; margin-top: 0.125rem; font-size: 0.8125rem; line-height: 1.3; color: var(--grey); font-variant-numeric: tabular-nums; }
+.rail__seg:hover .rail__bar { background-color: #a1a1a6; }
+[data-step="1"] .rail__seg[data-rail-step="1"],
+[data-step="2"] .rail__seg[data-rail-step="2"],
+[data-step="3"] .rail__seg[data-rail-step="3"] { color: var(--heading); }
+[data-step="1"] .rail__seg[data-rail-step="1"] .rail__bar,
+[data-step="2"] .rail__seg[data-rail-step="2"] .rail__bar,
+[data-step="3"] .rail__seg[data-rail-step="3"] .rail__bar { background-color: var(--heading); }
+
+/* Título y lead del paso activo (los tres pasos se apilan en la misma celda; se ve el activo) */
+.temple-stage__head {
+  flex: none;
+  width: 100%;
+  max-width: var(--w-block);
+  margin: clamp(1.5rem, 4vh, 2.5rem) auto 0;
+  text-align: center;
+}
 .step-copy { transform: translateY(0.5rem); }
 [data-step="1"] .step-copy[data-step-of~="1"],
 [data-step="2"] .step-copy[data-step-of~="2"],
 [data-step="3"] .step-copy[data-step-of~="3"] { transform: none; }
+.step-copy__eyebrow { display: none; } /* solo en flujo: el riel ya dice las semanas */
+.step-copy__lead {
+  max-width: 60ch;
+  margin-inline: auto;
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* Figura: el resto de la altura. Es el contenedor de tamaño para el templo y la rejilla (cqh, cqw). */
 .temple-stage__figure {
   position: relative;
-  flex: 0 1 auto;
-  height: clamp(280px, 60svh, 640px);
+  flex: 1 1 auto;
   min-height: 0;
-  margin-top: clamp(1rem, 4vh, 2.5rem);
+  max-height: 580px; /* tope para que en pantallas muy altas el vacío entre el lead y la rejilla no crezca sin fin */
+  margin-top: clamp(1rem, 3.5vh, 2rem);
   container-type: size;
 }
+.scene--temple:not(.is-flow) .temple-fig { position: absolute; inset: 0; opacity: 1; transform: none; } /* el data-reveal solo actúa en flujo */
 .temple {
+  --temple-h: min(100cqh, 100cqw * 633 / 800);
   position: absolute;
   bottom: 0;
   left: 50%;
   translate: -50% 0;
-  height: min(100cqh, 100cqw * 633 / 800);
+  height: var(--temple-h);
   width: auto;
   aspect-ratio: 800 / 633;
-  clip-path: inset(84.8% 0 0 0);
+  clip-path: inset(84.8% 0 0 0); /* paso 1: solo la base (15.2% de la altura) */
   transition: clip-path 1.1s var(--ease), translate 0.9s var(--ease);
 }
-/* En los pasos 2 y 3 la parte visible del templo se centra en su área (en el 2 aún falta el frontón) */
-[data-step="2"] .temple { translate: -50% calc((min(100cqh, 100cqw * 633 / 800) - 100cqh) / 2 - min(100cqh, 100cqw * 633 / 800) * 0.121); }
-[data-step="3"] .temple { translate: -50% calc((min(100cqh, 100cqw * 633 / 800) - 100cqh) / 2); }
-[data-step="2"] .temple { clip-path: inset(24.2% 0 0 0); }
-[data-step="3"] .temple { clip-path: inset(0 0 0 0); }
+/* En los pasos 2 y 3 la parte visible del templo se centra en su área (en el 2 aún falta el frontón, 24.2%) */
+[data-step="2"] .temple { clip-path: inset(24.2% 0 0 0); translate: -50% calc((var(--temple-h) - 100cqh) / 2 - var(--temple-h) * 0.121); }
+[data-step="3"] .temple { clip-path: inset(0 0 0 0); translate: -50% calc((var(--temple-h) - 100cqh) / 2); }
 
-/* Las 12 semanas sobre la base (página 7): S07-S12 arriba, S01-S06 abajo, como hileras de ladrillos */
+/* Las 12 semanas sobre la base del templo (paso 1), en sus tres fases: tres columnas de texto con líneas finas,
+   sin tarjetas. Las filas van al paso en las tres columnas (subgrid); sin subgrid cada columna fluye por su cuenta.
+   Se apoya en la base con un mínimo de 24px de separación, y en los pasos 2 y 3 se desvanece subiendo 10px. */
 .weeks {
   position: absolute;
   left: 0;
   right: 0;
   top: 0;
-  bottom: calc(min(100cqh, 100cqw * 633 / 800) * 0.152 + 2.25rem);
+  bottom: calc(min(100cqh, 100cqw * 633 / 800) * 0.152 + clamp(24px, 7cqh, 56px));
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto repeat(4, auto);
+  column-gap: clamp(1.5rem, 3vw, 2.5rem);
   align-content: end;
-  list-style: none;
-  z-index: 1;
+  width: 100%;
   max-width: var(--w-block);
   margin-inline: auto;
-  transform: translateY(0.5rem);
+  z-index: 1;
+  text-align: left;
+  transform: translateY(-10px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease), visibility 0s linear 0.5s;
 }
 [data-step="1"] .weeks { transform: none; }
-.weeks .week:nth-child(n + 7) { order: -1; }
-.week {
-  padding: 0.8rem 0.85rem;
-  font-size: clamp(0.8125rem, 0.75rem + 0.25vw, 0.9375rem);
-  line-height: 1.4;
-  font-weight: 500;
+.phase { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; min-width: 0; }
+.phase__head {
+  padding-bottom: 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
   color: var(--heading);
-  text-align: left;
 }
-.week .eyebrow { margin-bottom: 0.3rem; }
+.phase__codes { font-size: 0.8125rem; font-weight: 400; color: var(--grey); font-variant-numeric: tabular-nums; }
+.phase__list { display: contents; list-style: none; }
+.week {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: 0.4375rem 0;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text);
+}
+.week:last-child { border-bottom: 1px solid var(--hairline); }
+.week__code { font-size: 0.8125rem; color: var(--grey); font-variant-numeric: tabular-nums; }
+.week__title { text-wrap: balance; }
 
-/* ---------- Método Lunes (página 5) ---------- */
+/* ---------- Método Lunes (página 5): texto centrado y los tres pilares con su subrayado a mano ---------- */
 .pillars {
   display: flex;
-  justify-content: space-between;
-  gap: 1.5rem 2rem;
+  justify-content: center;
   flex-wrap: wrap;
-  max-width: 820px;
+  gap: 1.5rem clamp(2rem, 6vw, 5rem);
   margin: var(--space-block) auto 0;
   list-style: none;
 }
 .pillar {
   position: relative;
-  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  color: var(--heading);
   padding-bottom: 1.1rem;
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--heading);
 }
 .pillar__mark { position: absolute; left: -6%; top: 100%; width: 112%; height: auto; margin-top: -1.05rem; pointer-events: none; }
 
-/* ---------- Bienvenida (página 6) ---------- */
-.steps-list {
-  width: min(100%, var(--w-block));
-  margin: var(--space-block) auto 0;
-  list-style: none;
-  counter-reset: paso;
+/* ---------- Bienvenida (página 6): seis pasos numerados (01-06) en dos columnas de tres, con líneas finas entre
+   filas y el número en una columna fija, como las semanas del templo ---------- */
+.steps {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(3, auto);
   grid-auto-flow: column;
-  column-gap: clamp(1.5rem, 4vw, 3rem);
+  column-gap: clamp(2rem, 5vw, 4rem);
+  width: 100%;
+  max-width: var(--w-block);
+  margin: var(--space-block) auto 0;
+  list-style: none;
+  counter-reset: paso;
+  text-align: left;
+}
+.step {
+  counter-increment: paso;
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--hairline);
   font-size: var(--fs-body);
+  font-weight: 500;
   line-height: 1.5;
   color: var(--heading);
-  font-weight: 500;
 }
-.steps-list li {
-  counter-increment: paso;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.85rem 0;
-  border-top: 1px solid var(--line-soft);
-}
-.steps-list li:nth-child(3n + 1) { border-top: 0; }
-.steps-list li::before {
-  content: counter(paso);
-  flex: none;
-  width: 2rem;
-  height: 2rem;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--heading);
+.step:nth-child(3n + 1) { border-top: 0; } /* la primera fila de cada columna */
+.step::before {
+  content: counter(paso, decimal-leading-zero);
+  font-size: var(--fs-eyebrow);
+  font-weight: 400;
+  color: var(--grey);
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Herramientas (página 11) ---------- */
-.tools {
+/* ---------- Formato del programa (página 10): rejilla tipográfica de 3 × 2, cada ítem con una línea fina arriba
+   (la misma convención que las tres ideas de la escena del cerebro) ---------- */
+.formato {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 4vh, 2.75rem) clamp(1.5rem, 3vw, 2.5rem);
+  width: 100%;
   max-width: var(--w-block);
   margin: var(--space-block) auto 0;
+  list-style: none;
+  text-align: left;
 }
-.tools__group--wide { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 1.25rem; flex-wrap: wrap; }
-.tools__label { font-size: var(--fs-h3); font-weight: 700; color: var(--heading); letter-spacing: -0.01em; line-height: 1.3; }
-.tools__group .list { margin-top: 0.9rem; }
-.tools__group--wide .body { margin: 0; }
+.formato__item {
+  padding-top: 1rem;
+  border-top: 1px solid var(--hairline);
+  font-size: clamp(1.1875rem, 1.1rem + 0.25vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--heading);
+  text-wrap: balance;
+}
 
-/* ---------- Cierre (página 12) ---------- */
-.section + .cierre { padding-top: clamp(2rem, 6vh, 4rem); }
-.cierre { padding-bottom: clamp(5rem, 14vh, 9rem); }
+/* ---------- Herramientas (página 11): tres columnas de texto; título con línea fina debajo y lista con un punto
+   pequeño gris (la línea bajo el título es la única línea de la columna) ---------- */
+.tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 5vh, 3rem) clamp(1.5rem, 3vw, 2.5rem);
+  width: 100%;
+  max-width: var(--w-block);
+  margin: var(--space-block) auto 0;
+  text-align: left;
+}
+.tools__group { min-width: 0; }
+.tools__label {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--heading);
+}
+.tools__list { margin-top: 1rem; list-style: none; font-size: var(--fs-body); line-height: 1.5; color: var(--text); }
+.tools__list li { display: grid; grid-template-columns: 1rem minmax(0, 1fr); } /* el punto en su columna, sin position (conserva el antialiasing del texto) */
+.tools__list li + li { margin-top: 0.5rem; }
+.tools__list li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  margin-top: 0.7em;
+  border-radius: 50%;
+  background: var(--grey);
+}
+.tools__text { margin-top: 1rem; font-size: var(--fs-body); line-height: 1.5; color: var(--text); }
+
+/* ---------- Cierre (página 12): el titular espejo del hero, el botón, la cita y la tesis ---------- */
+.cierre { padding-bottom: clamp(6rem, 16vh, 10rem); }
+.cierre__inner { text-align: center; }
 .cierre__title {
-  font-size: var(--fs-hero);
-  font-weight: 700;
+  font-size: var(--fs-display);
+  font-weight: 600;
   line-height: 1.02;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   color: var(--heading);
   text-wrap: balance;
 }
 .cierre .btn--lg { margin-top: clamp(2rem, 6vh, 3rem); }
-.quote { max-width: var(--w-text); margin: var(--space-block) auto 0; }
-.quote__text { font-size: var(--fs-body); font-style: italic; font-weight: 500; line-height: 1.6; color: var(--heading); text-wrap: balance; }
+.quote { max-width: 60ch; margin: var(--space-block) auto 0; }
+.quote__text { font-size: var(--fs-body); font-style: italic; line-height: 1.6; color: var(--grey); text-wrap: pretty; }
 .quote__text em { font-style: normal; }
-.quote__cite { margin-top: 0.6rem; font-size: var(--fs-small); color: var(--grey); }
+.quote__cite { margin-top: 0.75rem; font-size: var(--fs-small); color: var(--grey); }
 .quote__cite cite { font-style: italic; }
-.cierre__thesis { margin-top: clamp(1.5rem, 4vh, 2.5rem); max-width: var(--w-text); text-wrap: balance; }
+.cierre__thesis { max-width: 60ch; margin: clamp(1.5rem, 4vh, 2.5rem) auto 0; text-wrap: balance; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 760px) {
-  :root { --pad: 18px; --step-len: 60svh; --space-section: clamp(4rem, 10vh, 6rem); --space-block: 2rem; }
   .nav__inner { height: 3.75rem; gap: 1.25rem; }
-  .hero { padding-block: 5rem 3rem; }
-  .hero__title { max-width: none; }
-  .hero__cta { gap: 0.9rem; padding: 0.4rem 0.6rem; }
-  .hero__cta span { max-width: 17ch; }
+  .hero { padding-block: 5rem 6rem; }
+  .hero__cta { margin-top: clamp(2rem, 6vh, 3rem); }
 
-  .scene__dots { right: 0.45rem; }
-
-  .cards { position: static; inset: auto; grid-template-columns: 1fr; gap: 0.6rem; max-width: 420px; }
-  .card { min-height: 0; padding: 0.85rem 1rem; border-radius: var(--radius); font-size: 0.9375rem; }
-
-  /* En móvil el cerebro va centrado, más chico, y las etiquetas debajo, en flujo normal */
+  /* Escena del cerebro en móvil: títulos cortos (2 y 3 líneas como máximo), ideas apiladas arriba,
+     cerebro centrado y dimensionado en svh, etiquetas debajo en flujo normal */
+  .brain-stage { padding-block: clamp(1.25rem, 4vh, 2.5rem) clamp(1rem, 3vh, 1.5rem); }
+  .brain-stage__head .title { font-size: clamp(1.5rem, 1.1rem + 2vw, 2rem); }
+  .brain-stage__head .title--md { font-size: clamp(1.25rem, 1rem + 1.4vw, 1.5rem); }
+  .ideas { grid-template-columns: 1fr; gap: 0.875rem; max-width: 420px; }
+  .idea { padding-top: 0.75rem; font-size: 1.125rem; max-width: none; }
   .brain-stage__body { display: flex; flex-direction: column; align-items: center; justify-content: center; container-type: normal; }
   .brain-fig {
     position: relative;
@@ -682,13 +729,13 @@ em { font-style: italic; }
     height: auto;
     aspect-ratio: auto;
     width: 100%;
-    margin-top: 0;
+    margin-block: auto; /* centrado en el espacio libre del cuerpo */
     display: flex;
     flex-direction: column;
     align-items: center;
   }
-  .brain-fig__art { position: relative; inset: auto; width: min(100%, 38svh * 420 / 436); aspect-ratio: 420 / 436; }
-  [data-step="1"] .brain-fig { transform: translateY(55%); }
+  .brain-fig__art { position: relative; inset: auto; width: min(100%, 40svh * 420 / 436); aspect-ratio: 420 / 436; }
+  [data-step="1"] .brain-fig { transform: translateY(45svh); } /* asoma por abajo, debajo de las ideas */
   /* Sin etiquetas a la derecha, las líneas guía no llevan a ningún lado: se ocultan y cada etiqueta lleva su punto */
   .markers line, .markers circle:not(.markers__dot):not(.markers__halo) { display: none; }
   .label__title::before {
@@ -711,58 +758,173 @@ em { font-style: italic; }
     gap: 0.5rem;
   }
   .label { position: static; transform: none; }
-  .label__title { font-size: 1rem; }
+  .label__title { font-size: 0.9375rem; }
   .label__text { font-size: 0.875rem; line-height: 1.4; max-width: none; }
-  .brain-stage__foot { font-size: 1.125rem; margin-bottom: 1rem; }
 
-  .temple-stage__head .lead, .brain-stage__head .lead { font-size: 1rem; }
-  .temple-stage { padding-bottom: 2rem; }
-  .weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; bottom: calc(min(100cqh, 100cqw * 633 / 800) * 0.152 + 1.25rem); }
-  .temple-stage__figure { height: clamp(380px, 62svh, 560px); margin-top: 1rem; }
-  .weeks .week:nth-child(n + 7) { order: 0; }
-  .week { padding: 0.45rem 0.55rem; font-size: 0.78rem; line-height: 1.3; border-radius: 10px; }
-  .week .eyebrow { font-size: 0.75rem; letter-spacing: 0.06em; margin-bottom: 0.15rem; }
-
-  .pillars { flex-direction: column; align-items: center; gap: 1.6rem; }
-  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
-  .tiles .tile { min-height: 5rem; padding: 0.9rem 0.8rem; font-size: 0.9375rem; }
-  .tools { grid-template-columns: 1fr; gap: 0.75rem; }
-  .panel { padding: 1.1rem 1.1rem; }
-  .steps-list { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
-  .steps-list li { gap: 0.8rem; padding: 0.65rem 0; }
-  .steps-list li:nth-child(3n + 1) { border-top: 1px solid var(--line-soft); }
-  .steps-list li:first-child { border-top: 0; }
-  .cierre .btn--lg { margin-top: 1.75rem; }
+  /* Secciones de contenido en móvil: los pasos a una columna, el formato a 17px y las herramientas apiladas */
+  .steps { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+  .step:nth-child(3n + 1) { border-top: 1px solid var(--hairline); }
+  .step:first-child { border-top: 0; }
+  .formato { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .formato__item { font-size: 1.0625rem; }
+  .tools { grid-template-columns: minmax(0, 1fr); }
 }
 
-@media (min-width: 761px) and (max-width: 980px) {
-  .weeks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
-  .weeks .week:nth-child(n + 7) { order: 0; }
-  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tile--wide { grid-column: span 1; }
+/* Teléfonos angostos: los pilares en columna y el formato a una sola columna, con ritmo de lista */
+@media (max-width: 480px) {
+  .pillars { flex-direction: column; align-items: center; gap: 1.5rem; }
+  .formato { grid-template-columns: minmax(0, 1fr); row-gap: 1.25rem; }
 }
 
-@media (max-width: 760px) and (max-height: 700px) {
-  .brain-fig__art { width: min(100%, 32svh * 420 / 436); }
-  .brain-stage__head .title { font-size: 1.375rem; }
-  .card { padding: 0.65rem 0.9rem; font-size: 0.875rem; }
-  .week { padding: 0.35rem 0.5rem; font-size: 0.72rem; }
+/* Tabletas: el cerebro toma algo más de ancho; las etiquetas se quedan con el resto (ver .labels).
+   Las herramientas van a dos columnas y Progreso ocupa las dos. */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .brain-fig { height: min(100cqh, 52cqw * 436 / 420); }
+  .formato { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tools__group--wide { grid-column: 1 / -1; }
 }
 
-/* ---------- Sin JavaScript: todo visible, sin escenarios fijos ---------- */
+/* Tabletas (escenario fijo del templo): columnas más angostas, títulos de semana a 14px y menos aire entre columnas */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .weeks { column-gap: clamp(1.25rem, 2.5vw, 2rem); }
+  .week { font-size: 0.875rem; }
+}
+
+/* Escritorio bajo (640-700px de alto): el escenario sigue fijo, con los márgenes y las filas más apretados
+   para que la rejilla nunca llegue a la base del templo */
+@media (min-width: 761px) and (min-height: 640px) and (max-height: 700px) {
+  .temple-stage { padding-block: 1.25rem 1rem; }
+  .temple-stage__head { margin-top: 1.25rem; }
+  .temple-stage__figure { margin-top: 1rem; }
+  .week { padding: 0.3rem 0; }
+  .phase__head { padding-bottom: 0.4rem; }
+}
+
+/* Teléfono en horizontal: el hero cabe en una pantalla; la escena del cerebro pasa a flujo (data-flow, ver main.js) */
+@media (max-height: 560px) {
+  .hero { padding-block: 4.5rem 3.5rem; }
+  .hero__title { font-size: clamp(2.25rem, 1rem + 4.5vw, 4rem); }
+  .hero__cta { margin-top: 2rem; }
+}
+
+/* ---------- Sin JavaScript, o escena en flujo (.is-flow): todo visible y apilado, sin escenario fijo ---------- */
 .no-js [data-reveal], .no-js [data-stagger] > * { opacity: 1; transform: none; }
-.no-js .scene { height: auto; }
-.no-js .scene__stage { position: static; height: auto; overflow: visible; }
-.no-js [data-step-of] { opacity: 1; visibility: visible; transform: none; position: static; }
-.no-js .stack { display: block; }
-.no-js .scene__dots { display: none; }
-.no-js .brain-stage__body, .no-js .temple-stage__figure { container-type: normal; min-height: 60vh; }
-.no-js .brain-fig { position: relative; transform: none; height: auto; aspect-ratio: auto; width: min(100%, 420px); }
-.no-js .brain-fig__art { position: relative; inset: auto; aspect-ratio: 420 / 436; }
-.no-js .labels { position: static; width: auto; height: auto; }
-.no-js .temple { position: relative; translate: none; left: auto; height: auto; width: min(100%, 620px); margin-inline: auto; clip-path: none; }
-.no-js .weeks { position: static; margin-bottom: 1rem; }
-.no-js .markers { opacity: 1; }
+/* En flujo la escena es un bloque más de la página: lleva el mismo aire que una .section (ver el ritmo vertical
+   en "Secciones de contenido"; la sección que la sigue, y ella misma tras una sección, ceden el espacio de arriba) */
+.no-js .scene, .scene.is-flow { height: auto; padding-block: var(--space-section); }
+.no-js .scene__stage, .scene.is-flow .scene__stage { position: static; height: auto; overflow: visible; background-color: #fff; }
+.no-js [data-step-of], .scene.is-flow [data-step-of] { opacity: 1; visibility: visible; transform: none; position: static; }
+.no-js .stack, .scene.is-flow .stack { display: block; }
+
+/* Cerebro en flujo, en este orden: título 1, las tres ideas, títulos 2 y 3, el cerebro (puntos rojos, moléculas
+   y etiquetas debajo, una sola vez) y el cierre en negro. La cabecera y el cuerpo se disuelven (display: contents)
+   para poder ordenar títulos e ideas dentro de la misma columna. */
+.no-js .brain-stage, .scene.is-flow .brain-stage { height: auto; gap: clamp(2rem, 6vh, 3rem); padding-block: 0 clamp(2rem, 6vh, 3rem); }
+.no-js .brain-stage__head, .no-js .brain-stage__body,
+.scene.is-flow .brain-stage__head, .scene.is-flow .brain-stage__body { display: contents; }
+.no-js .brain-stage .title, .scene.is-flow .brain-stage .title { width: 100%; max-width: var(--w-block); margin-inline: auto; }
+.no-js .ideas, .scene.is-flow .ideas { order: 1; }
+.no-js .idea, .scene.is-flow .idea { transform: none; }
+.no-js .brain-stage .title--md, .scene.is-flow .brain-stage .title--md { order: 2; }
+.no-js .brain-fig, .scene.is-flow .brain-fig {
+  order: 3;
+  position: relative;
+  left: auto;
+  top: auto;
+  bottom: auto;
+  display: block;
+  width: min(100%, 420px);
+  height: auto;
+  aspect-ratio: auto;
+  margin: 0 auto;
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+}
+.no-js .brain-fig__art, .scene.is-flow .brain-fig__art { position: relative; inset: auto; width: 100%; aspect-ratio: 420 / 436; }
+.no-js .markers, .scene.is-flow .markers { opacity: 1; }
+.no-js .markers__halo, .scene.is-flow .markers__halo { animation: none; }
+/* Etiquetas debajo del cerebro, cada una con su punto; las líneas guía no llevan a ningún lado */
+.no-js .markers line, .scene.is-flow .markers line,
+.no-js .markers circle:not(.markers__dot):not(.markers__halo), .scene.is-flow .markers circle:not(.markers__dot):not(.markers__halo) { display: none; }
+.no-js .labels, .scene.is-flow .labels { position: static; width: auto; height: auto; padding: 1rem 0 0; display: grid; gap: 0.75rem; }
+.no-js .label, .scene.is-flow .label { position: static; transform: none; }
+.no-js .label__title::before, .scene.is-flow .label__title::before {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+  background: var(--accent-ink);
+  vertical-align: middle;
+}
+/* En flujo los marcadores y las etiquetas se quedan en rojo; solo "GLP-1s" va en azul, como las moléculas */
+.no-js .scene--brain, .scene--brain.is-flow { --accent-text: var(--red); --accent-ink: var(--red); }
+.no-js .scene--brain .accent-text, .scene--brain.is-flow .accent-text { color: var(--blue-text); }
+.no-js .beyond, .scene.is-flow .beyond {
+  position: static;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  max-width: none;
+  padding: var(--space-section) var(--pad);
+  background: #000;
+  transform: none;
+}
+
+/* Templo en flujo (móvil o poca altura), en este orden: etapa 1 (semanas, título, lead), la lista de 12 semanas en
+   sus tres fases a una columna, etapas 2 y 3, y el templo completo una sola vez, que aparece al entrar en pantalla
+   (data-reveal). Sin riel. La cabecera y la figura se disuelven (display: contents) para intercalar la lista. */
+.no-js .scene--temple .rail, .scene--temple.is-flow .rail { display: none; }
+.no-js .temple-stage, .scene--temple.is-flow .temple-stage { height: auto; padding-block: 0; }
+.no-js .temple-stage__head, .no-js .temple-stage__figure,
+.scene--temple.is-flow .temple-stage__head, .scene--temple.is-flow .temple-stage__figure { display: contents; }
+.no-js .step-copy, .scene--temple.is-flow .step-copy { width: 100%; max-width: var(--w-text); margin: 0 auto; text-align: left; }
+.no-js .step-copy:nth-child(1), .scene--temple.is-flow .step-copy:nth-child(1) { order: 1; }
+.no-js .weeks, .scene--temple.is-flow .weeks { order: 2; }
+.no-js .step-copy:nth-child(2), .scene--temple.is-flow .step-copy:nth-child(2) { order: 3; }
+.no-js .step-copy:nth-child(3), .scene--temple.is-flow .step-copy:nth-child(3) { order: 4; }
+.no-js .scene--temple .temple-fig, .scene--temple.is-flow .temple-fig { order: 5; }
+/* Aire entre bloques: las etapas 2 y 3 y el templo, a distancia de bloque; la lista sigue de cerca a la etapa 1 */
+.no-js .step-copy:nth-child(n + 2), .scene--temple.is-flow .step-copy:nth-child(n + 2) { margin-top: clamp(3rem, 7vh, 4rem); }
+.no-js .step-copy__eyebrow, .scene--temple.is-flow .step-copy__eyebrow {
+  display: block;
+  margin-bottom: 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: var(--grey);
+  font-variant-numeric: tabular-nums;
+}
+.no-js .step-copy .title, .scene--temple.is-flow .step-copy .title { font-size: var(--fs-h2-md); }
+.no-js .step-copy__lead, .scene--temple.is-flow .step-copy__lead { margin-inline: 0; }
+/* La lista de semanas: una columna, 20px entre fases; sigue de inmediato al primer bloque */
+.no-js .weeks, .scene--temple.is-flow .weeks {
+  position: static;
+  width: 100%;
+  max-width: var(--w-text);
+  margin: var(--space-block) auto 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+  row-gap: 20px;
+  transform: none;
+}
+.no-js .phase, .scene--temple.is-flow .phase { display: block; grid-row: auto; }
+.no-js .phase__list, .scene--temple.is-flow .phase__list { display: block; }
+.no-js .week, .scene--temple.is-flow .week { padding: 0.5rem 0; }
+/* El templo completo, una sola vez */
+.no-js .scene--temple .temple-fig, .scene--temple.is-flow .temple-fig { position: relative; inset: auto; width: min(100%, 520px); margin: clamp(3rem, 7vh, 4rem) auto 0; }
+.no-js .temple, .scene--temple.is-flow .temple {
+  position: static;
+  translate: none;
+  height: auto;
+  width: 100%;
+  clip-path: none;
+  transition: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation: none !important; }
